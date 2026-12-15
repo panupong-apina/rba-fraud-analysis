@@ -1,0 +1,14 @@
+-- No index on login_ts.
+Query Plan
+"Finalize Aggregate  (cost=1288085.13..1288085.14 rows=1 width=16) (actual time=17649.841..17654.966 rows=1.00 loops=1)"
+"  Buffers: shared hit=285 read=1091289"
+"  ->  Gather  (cost=1288084.91..1288085.12 rows=2 width=16) (actual time=17649.688..17654.957 rows=3.00 loops=1)"
+"        Workers Planned: 2"
+"        Workers Launched: 2"
+"        Buffers: shared hit=285 read=1091289"
+"        ->  Partial Aggregate  (cost=1287084.91..1287084.92 rows=1 width=16) (actual time=17617.537..17617.538 rows=1.00 loops=3)"
+"              Buffers: shared hit=285 read=1091289"
+"              ->  Parallel Seq Scan on logins  (cost=0.00..1221914.61 rows=13034061 width=8) (actual time=0.871..16455.210 rows=10423088.00 loops=3)"
+"                    Buffers: shared hit=285 read=1091289"
+"Planning Time: 0.205 ms"
+"Execution Time: 17655.030 ms"
