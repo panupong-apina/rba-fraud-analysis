@@ -13,7 +13,7 @@ The dataset is not stored in this repository because of its size. This page expl
 | Project page | [das-group/rba-dataset](https://github.com/das-group/rba-dataset) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-The dataset holds more than 33 million login attempts from more than 3.3 million users of a large single sign-on service in Norway. It was synthesized from real login behaviour collected between February 2020 and February 2021.
+The dataset holds more than 31.2 million login attempts from more than 3.3 million users of a large single sign-on service in Norway. It was synthesized from real login behaviour collected between February 2020 and February 2021.
 
 ## Download
 

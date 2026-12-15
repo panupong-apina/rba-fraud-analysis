@@ -1,12 +1,12 @@
 # rba-fraud-analysis
-Account takeover detection on 33M login records using SQL (PostgreSQL): detection rules, rule evaluation, and query optimization.
+Account takeover detection on 31.2M login records using SQL (PostgreSQL): detection rules, rule evaluation, and query optimization.
 
 
 ## Overview
 
 Account takeover happens when someone other than the owner logs in to an
 account, usually with stolen or guessed credentials. This project looks for
-those logins in the RBA dataset, a synthesized record of more than 33 million
+those logins in the RBA dataset, a synthesized record of more than 31.2 million
 login attempts by 3.3 million users of a single sign-on service.
 
 The work is done in SQL on PostgreSQL. It covers loading and cleaning the
