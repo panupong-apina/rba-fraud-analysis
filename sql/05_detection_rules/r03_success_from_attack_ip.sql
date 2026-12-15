@@ -1,0 +1,6 @@
+-- Rule R03: Successful login from a known attack IP
+-- Status: Planned
+-- Question: What share of successful logins from flagged IPs are labelled
+--           account takeover?
+-- Approach: Filter on is_attack_ip and login_successful. Serves as a
+--           baseline for R01 and R02.
