@@ -30,3 +30,37 @@ service's incident response team identified as account takeovers.
 
 The data is not stored in this repository. See [data/README.md](data/README.md)
 for download steps, the full data dictionary, and known limitations.
+
+
+## Project status
+
+| Part | Location | Status |
+|---|---|---|
+| Data loading and cleaning | `sql/00` to `sql/02` | Done |
+| Data overview | `sql/04_exploration/`, `analysis/` | Planned |
+| Detection rules | `sql/05_detection_rules/` | Planned |
+| Rule evaluation | `sql/06_evaluation.sql` | Planned |
+| Query optimization | `sql/03_create_indexes.sql`, `sql/07_optimization/` | Planned |
+| Case investigations | `cases/` | Planned |
+| Dashboard | `dashboard/` | Planned |
+
+## Repository structure
+
+```
+rba-fraud-analysis/
+├── data/          # Download steps and data dictionary (no data files)
+├── sql/           # Numbered scripts, in the order they are run
+├── analysis/      # Written findings
+├── cases/         # Case investigation write-ups
+└── dashboard/     # Power BI report
+```
+
+## How to reproduce
+
+Requires PostgreSQL 18.
+
+1. Download the dataset by following [data/README.md](data/README.md).
+2. Run `sql/00_create_database.sql` while connected to the default `postgres` database.
+3. Connect to `rba_fraud` and run `sql/01_create_tables.sql`.
+4. Set the CSV path in `sql/02_load_logins.sql`, then run it. Loading took about 13 minutes on my machine.
+5. Run the remaining scripts in numeric order.
