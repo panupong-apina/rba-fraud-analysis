@@ -1,0 +1,5 @@
+-- Rule evaluation
+-- Status: Planned
+-- Question: For each rule, what are the precision, recall, alerts per day,
+--           and false alerts per true case?
+-- Approach: Join each rule's flagged logins with is_account_takeover.
