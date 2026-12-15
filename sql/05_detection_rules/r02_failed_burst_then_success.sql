@@ -1,0 +1,6 @@
+-- Rule R02: Several failed logins in a short window, followed by a success
+-- Status: Planned
+-- Question: Does a burst of failures before a successful login indicate
+--           account takeover?
+-- Approach: Count failed attempts per user in a rolling time window, then
+--           flag the next successful login.
