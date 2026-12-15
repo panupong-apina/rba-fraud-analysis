@@ -52,6 +52,8 @@ rba-fraud-analysis/
 ├── sql/           # Numbered scripts, in the order they are run
 ├── analysis/      # Written findings
 ├── cases/         # Case investigation write-ups
+├── scripts/       # Python scripts that generate the charts
+├── figures/       # Charts used in the README and analysis notes
 └── dashboard/     # Power BI report
 ```
 
