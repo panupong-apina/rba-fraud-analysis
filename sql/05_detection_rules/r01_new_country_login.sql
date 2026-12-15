@@ -1,0 +1,6 @@
+-- Rule R01: Login from a country the user has not used before
+-- Status: Planned
+-- Question: How often does a user log in from a new country, and how many
+--           of those logins are labelled account takeover?
+-- Approach: Compare each login's country with the user's earlier logins
+--           using a window function.
