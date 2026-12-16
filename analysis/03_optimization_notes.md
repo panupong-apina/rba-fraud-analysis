@@ -24,19 +24,31 @@ capture a query plan or check for locks at the time, so the cause is not
 confirmed. `VACUUM (ANALYZE)` is now part of the load script, so the table
 is ready for queries as soon as loading ends.
 
+## Index creation
+
+Three indexes were created in `sql/03_create_indexes.sql` (`idx_logins_user_ts`,
+`idx_logins_ts`, and the partial index `idx_logins_ato`), followed by
+`ANALYZE logins`. Total build time was **2 min 46 sec**.
+
 ## Query log
 
-| Query | State | Execution time | Scan | Notes |
-|---|---|---|---|---|
-| q01 min and max of `login_ts` | No index on `login_ts` | 17.7 s | Parallel Seq Scan, 2 workers | Read 1,091,289 pages (about 8.3 GB), almost none from shared buffers |
-| q01 min and max of `login_ts` | Index on `login_ts` | Planned | | |
+| Query | State | Execution time | Scan / Plan | Notes |
+|---|---|---:|---|---|
+| q01 min and max of `login_ts` | No index on `login_ts` | 17.7 s | Parallel Seq Scan (2 workers) | Read 1,091,289 pages (~8.3 GB), almost none from shared buffers |
+| q01 min and max of `login_ts` | Index `idx_logins_ts` | **1.08 ms** | Index Only Scan (forward & backward) | ~16,300x faster; `Heap Fetches: 0`, only 10 buffers accessed (warm cache) |
+| q02 unique users & avg logins | No index on `user_id` | 27.9 s | Seq Scan + External Merge Sort | No parallel workers; spilled 367 MB to disk (`work_mem` exceeded) |
+| q02 unique users & avg logins | Index `idx_logins_user_ts` | **7.78 s** | Index Only Scan | ~3.6x faster; `Heap Fetches: 0`, eliminated disk sort |
 
 Full plans are in `sql/07_optimization/`.
 
 ## Observations
 
-- Any query that scans the whole table costs about 17 seconds, because the
-  table is far larger than the default `shared_buffers` and has to be read
-  again each time.
-- q01 only needs the smallest and largest `login_ts`. With an index on that
-  column, PostgreSQL can read the two ends of the index instead of the table.
+- **Full-table scans are I/O-bound:** Scanning the 8.3 GB table takes ~17 seconds
+  on default `shared_buffers`.
+- **B-tree endpoints eliminate full scans (q01):** With `idx_logins_ts`,
+  PostgreSQL reads only the first and last entries of the index instead of
+  scanning 31.2M rows, dropping execution time from 17.7 s to 1.08 ms.
+- **Pre-sorted indexes remove disk spills (q02):** `COUNT(DISTINCT user_id)`
+  previously forced a 367 MB external disk sort. Because `idx_logins_user_ts`
+  stores `user_id` in sorted order, PostgreSQL switched to an Index Only Scan
+  with zero heap fetches, cutting runtime from 27.9 s to 7.78 s.

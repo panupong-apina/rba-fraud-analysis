@@ -42,6 +42,11 @@ for download steps, the full data dictionary, and known limitations.
   **804,415 false positives**, while **64 takeovers (45.4%)** occur from
   non-attack IPs. See [analysis/01_data_overview.md](analysis/01_data_overview.md)
   for details.
+- **Query optimization impact:** Adding targeted indexes (`sql/03_create_indexes.sql`,
+  built in 2m 46s) reduced `MIN/MAX(login_ts)` from **17.7 s to 1.08 ms** and
+  `COUNT(DISTINCT user_id)` from **27.9 s to 7.78 s** by replacing full-table
+  scans and a 367 MB disk sort with Index Only Scans. See
+  [analysis/03_optimization_notes.md](analysis/03_optimization_notes.md).
 
 ## Project status
 

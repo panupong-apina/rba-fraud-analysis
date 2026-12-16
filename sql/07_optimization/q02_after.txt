@@ -1,1 +1,12 @@
 -- Second run (warm cache).
+"QUERY PLAN"
+"Aggregate  (cost=1106724.64..1106724.67 rows=1 width=40) (actual time=7783.780..7783.781 rows=1.00 loops=1)"
+"  Buffers: shared hit=9778511 read=119814"
+"  ->  Index Only Scan using idx_logins_user_ts on logins  (cost=0.56..950421.62 rows=31260604 width=8) (actual time=0.511..5668.669 rows=31269264.00 loops=1)"
+"        Heap Fetches: 0"
+"        Index Searches: 1"
+"        Buffers: shared hit=9778511 read=119814"
+"Planning:"
+"  Buffers: shared hit=105 read=1"
+"Planning Time: 3.290 ms"
+"Execution Time: 7784.343 ms"
