@@ -31,16 +31,27 @@ service's incident response team identified as account takeovers.
 The data is not stored in this repository. See [data/README.md](data/README.md)
 for download steps, the full data dictionary, and known limitations.
 
+## Key findings (in progress)
+
+- **Extreme class imbalance:** Only **141** rows (138 unique users) out of
+  31.27 million logins are labelled as account takeovers (~4.5 per million).
+- **High failure volume:** Only **40.1%** of login attempts succeed, and
+  **9.9%** of all attempts come from flagged attack IPs.
+- **IP blocklists alone are not enough:** Filtering on successful logins from
+  attack IPs captures **76 of 141** takeovers (53.9% recall) but generates
+  **804,415 false positives**, while **64 takeovers (45.4%)** occur from
+  non-attack IPs. See [analysis/01_data_overview.md](analysis/01_data_overview.md)
+  for details.
 
 ## Project status
 
 | Part | Location | Status |
 |---|---|---|
 | Data loading and cleaning | `sql/00` to `sql/02` | Done |
-| Data overview | `sql/04_exploration/`, `analysis/` | Planned |
+| Data overview | `sql/04_exploration/`, `analysis/01_data_overview.md` | Done |
 | Detection rules | `sql/05_detection_rules/` | Planned |
 | Rule evaluation | `sql/06_evaluation.sql` | Planned |
-| Query optimization | `sql/03_create_indexes.sql`, `sql/07_optimization/` | Planned |
+| Query optimization | `sql/03_create_indexes.sql`, `sql/07_optimization/` | In progress |
 | Case investigations | `cases/` | Planned |
 | Dashboard | `dashboard/` | Planned |
 
