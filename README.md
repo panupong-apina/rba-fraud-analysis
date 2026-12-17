@@ -47,6 +47,12 @@ for download steps, the full data dictionary, and known limitations.
   `COUNT(DISTINCT user_id)` from **27.9 s to 7.78 s** by replacing full-table
   scans and a 367 MB disk sort with Index Only Scans. See
   [analysis/03_optimization_notes.md](analysis/03_optimization_notes.md).
+- **Behavioral rule outperforms IP blocklist:** Successful logins from a new
+  country (`R01`) capture **67 of 141** takeovers (47.5% recall) with
+  **63,303 false positives** (0.1057% precision, ~945 FP/TP) — delivering
+  **~11x higher precision and F1 score** than the attack-IP baseline (`R03`)
+  while cutting alert volume by **12.7x**. See
+  [analysis/02_rule_performance.md](analysis/02_rule_performance.md).
 
 ## Project status
 
@@ -54,7 +60,7 @@ for download steps, the full data dictionary, and known limitations.
 |---|---|---|
 | Data loading and cleaning | `sql/00` to `sql/02` | Done |
 | Data overview | `sql/04_exploration/`, `analysis/01_data_overview.md` | Done |
-| Detection rules | `sql/05_detection_rules/` | Planned |
+| Detection rules | `sql/05_detection_rules/` | In progress |
 | Rule evaluation | `sql/06_evaluation.sql` | Planned |
 | Query optimization | `sql/03_create_indexes.sql`, `sql/07_optimization/` | In progress |
 | Case investigations | `cases/` | Planned |
