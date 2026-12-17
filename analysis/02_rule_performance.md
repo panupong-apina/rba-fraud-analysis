@@ -51,6 +51,8 @@ Because the dataset does not include monetary values, the following uses **illus
 | F1 Score | **0.0021** | 0.0002 | R01 is ~11.2x higher |
 | FP per TP | **944.82** | 10,584.41 | R03 is ~11.2x worse |
 
+![R01 vs. R03 comparison](../figures/r01_vs_r03_comparison.png)
+
 ### Precision–recall trade-off and F1 score
 
 Comparing rules by raw true positives alone is misleading under extreme class imbalance (141 ATOs in 31.27M logins). Although R03 catches 9 more takeovers than R01 (+6.38 percentage points in recall), R01 achieves **~11.2x higher precision** while generating **12.7x fewer alerts**.

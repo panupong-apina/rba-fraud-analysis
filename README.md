@@ -54,6 +54,8 @@ for download steps, the full data dictionary, and known limitations.
   while cutting alert volume by **12.7x**. See
   [analysis/02_rule_performance.md](analysis/02_rule_performance.md).
 
+![R01 vs. R03 comparison](figures/r01_vs_r03_comparison.png)
+
 ## Project status
 
 | Part | Location | Status |
